@@ -16,10 +16,30 @@ module tb_lfsr_counter;
   always #5 clk = ~clk;
 
   initial begin
-    $dumpfile("simulation.vcd");
+
+    $dumpfile("../simulation.vcd");
     $dumpvars(0, tb_lfsr_counter);
 
+    resetb = 0;
+    new_cntr_preset = 0;
 
+    #12;
+
+    resetb = 1;
+
+    repeat (20) @(posedge clk);
+
+    @(negedge clk);
+
+    new_cntr_preset = 1;
+
+    @(posedge clk);
+
+    @(negedge clk);
+
+    new_cntr_preset = 0;
+
+    repeat (5) @(posedge clk);
 
     $finish;
   end
