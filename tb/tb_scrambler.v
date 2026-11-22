@@ -86,9 +86,22 @@ module tb_scrambler;
 
     send_byte(8'hCC, 1'b0);
 
-    repeat (5) @(posedge clk);
 
-    // @(posedge clk);
+    @(negedge clk);
+
+    disabl_scram = 1'b1;
+
+    send_byte(8'h55, 1'b0);
+
+    send_byte(8'h66, 1'b0);
+
+    @(negedge clk);
+
+    disabl_scram = 1'b0;
+
+    send_byte(8'h77, 1'b0);
+
+    repeat (5) @(posedge clk);
 
     $finish;
 

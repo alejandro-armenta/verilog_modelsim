@@ -1,10 +1,10 @@
 # vsim -c "+typdelays" work.tb_scrambler -do "log -r /*; run -all; quit -f" 
-# Start time: 12:07:35 on Nov 22,2026
+# Start time: 12:25:53 on Nov 22,2026
 # Loading work.tb_scrambler
 # Loading work.scrambler
 # log -r /*
 #  run -all
-# ** Note: $finish    : /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_scrambler.v(93)
-#    Time: 165 ns  Iteration: 1  Instance: /tb_scrambler
-# End time: 12:07:35 on Nov 22,2026, Elapsed time: 0:00:00
+# ** Note: $finish    : /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_scrambler.v(106)
+#    Time: 215 ns  Iteration: 1  Instance: /tb_scrambler
+# End time: 12:25:53 on Nov 22,2026, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0

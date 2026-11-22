@@ -1,21 +1,21 @@
 [*]
 [*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
-[*] Sun Nov 22 05:32:03 2026
+[*] Sun Nov 22 18:28:24 2026
 [*]
 [dumpfile] "/home/alejandro-armenta/Documents/verilog_modelsim/simulation.vcd"
-[dumpfile_mtime] "Sun Nov 22 05:28:51 2026"
-[dumpfile_size] 7379
+[dumpfile_mtime] "Sun Nov 22 18:25:53 2026"
+[dumpfile_size] 9682
 [savefile] "/home/alejandro-armenta/Documents/verilog_modelsim/scrambler.gtkw"
 [timestart] 0
 [size] 1920 1007
 [pos] -1 -1
-*-13.811287 62960 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-14.713984 107900 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] tb_scrambler.
 [sst_width] 35
 [signals_width] 259
 [sst_expanded] 0
 [sst_vpaned_height] 286
-@c00201
+@800200
 -rx
 @22
 tb_scrambler.rx_scrambler.LFSR_INIT
@@ -54,9 +54,9 @@ tb_scrambler.rx_scrambler.lfsr[15:0]
 tb_scrambler.rx_scrambler.lfsr_next[15:0]
 tb_scrambler.rx_scrambler.pause_scrambler
 tb_scrambler.rx_scrambler.resetb
-@1401201
+@1000200
 -rx
-@c00200
+@800200
 -tx
 @22
 tb_scrambler.tx_scrambler.LFSR_INIT
@@ -74,7 +74,7 @@ tb_scrambler.tx_scrambler.lfsr[15:0]
 tb_scrambler.tx_scrambler.lfsr_next[15:0]
 tb_scrambler.tx_scrambler.pause_scrambler
 tb_scrambler.tx_scrambler.resetb
-@1401200
+@1000200
 -tx
 @800200
 -top
@@ -82,7 +82,9 @@ tb_scrambler.tx_scrambler.resetb
 tb_scrambler.clk
 tb_scrambler.disabl_scram
 tb_scrambler.error_count
+@23
 #{tb_scrambler.link_data[7:0]} tb_scrambler.link_data[7] tb_scrambler.link_data[6] tb_scrambler.link_data[5] tb_scrambler.link_data[4] tb_scrambler.link_data[3] tb_scrambler.link_data[2] tb_scrambler.link_data[1] tb_scrambler.link_data[0]
+@22
 tb_scrambler.link_k
 tb_scrambler.resetb
 #{tb_scrambler.rx_data[7:0]} tb_scrambler.rx_data[7] tb_scrambler.rx_data[6] tb_scrambler.rx_data[5] tb_scrambler.rx_data[4] tb_scrambler.rx_data[3] tb_scrambler.rx_data[2] tb_scrambler.rx_data[1] tb_scrambler.rx_data[0]
