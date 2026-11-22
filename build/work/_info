@@ -10,7 +10,7 @@ z2
 cModel Technology
 Z0 d/home/alejandro-armenta/Documents/verilog_modelsim
 vcounter
-Z1 !s110 1795289940
+Z1 !s110 1795312133
 !i10b 1
 !s100 <EK18D>cLF@6HkSP5lTaV2
 Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
@@ -26,9 +26,9 @@ Z4 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z5 !s108 1795289940.000000
-!s107 tb/top.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|src/synthesis.v|src/lfsr_counter.v|src/counter.v|
-Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/counter.v|src/lfsr_counter.v|src/synthesis.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/top.v|
+Z5 !s108 1795312133.000000
+!s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|
+Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/counter.v|src/lfsr_counter.v|src/scrambler.v|src/synthesis.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/top.v|
 !i113 1
 Z7 o-work build/work +acc=rn
 Z8 !s92 -work build/work +acc=rn +incdir+src +incdir+tb
@@ -41,7 +41,7 @@ R2
 I2O<HeXS`bj_K@VI4DN8;D3
 R3
 R0
-w1795284777
+w1795293721
 8src/lfsr_counter.v
 Fsrc/lfsr_counter.v
 !i122 0
@@ -51,7 +51,7 @@ r1
 !s85 0
 31
 R5
-Z10 !s107 tb/top.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|src/synthesis.v|src/lfsr_counter.v|src/counter.v|
+Z10 !s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|
 R6
 !i113 1
 R7
@@ -70,6 +70,30 @@ w1794800579
 Fsrc/synthesis.v
 !i122 0
 L0 3 60
+R4
+r1
+!s85 0
+31
+R5
+R10
+R6
+!i113 1
+R7
+R8
+R9
+vscrambler
+R1
+!i10b 1
+!s100 @gkJcQ[LbQiD5]SYPR1zM2
+R2
+I?KS3i2Xnf2?YDGg:k5Q5M0
+R3
+R0
+w1795311563
+8src/scrambler.v
+Fsrc/scrambler.v
+!i122 0
+L0 4 112
 R4
 r1
 !s85 0
@@ -118,6 +142,30 @@ w1795289940
 Ftb/tb_lfsr_counter.v
 !i122 0
 L0 1 47
+R4
+r1
+!s85 0
+31
+R5
+R10
+R6
+!i113 1
+R7
+R8
+R9
+vtb_scrambler
+R1
+!i10b 1
+!s100 Wl<YhbYik;U^;5;FdiaGb0
+R2
+IzmHg?34l1lG8Ab<8`7Y7e0
+R3
+R0
+w1795312133
+8tb/tb_scrambler.v
+Ftb/tb_scrambler.v
+!i122 0
+L0 3 45
 R4
 r1
 !s85 0

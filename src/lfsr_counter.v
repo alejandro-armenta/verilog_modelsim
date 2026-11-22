@@ -47,3 +47,5 @@ module lfsr_counter (
   assign ctr_expired = (lfsr_cnt == 4'b0111);
 
 endmodule
+
+// sirve para reducir el noise en la transferencia de datos

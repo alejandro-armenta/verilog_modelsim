@@ -1,10 +1,9 @@
-# vsim -c "+typdelays" work.tb_lfsr_counter -do "log -r /*; run -all; quit -f" 
-# Start time: 13:39:01 on Nov 21,2026
-# Loading work.tb_lfsr_counter
-# Loading work.lfsr_counter
+# vsim -c "+typdelays" work.tb_scrambler -do "log -r /*; run -all; quit -f" 
+# Start time: 19:50:23 on Nov 21,2026
+# Loading work.tb_scrambler
+# Loading work.scrambler
 # log -r /*
 #  run -all
-# ** Note: $finish    : /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_lfsr_counter.v(44)
-#    Time: 265 ns  Iteration: 1  Instance: /tb_lfsr_counter
-# End time: 13:39:01 on Nov 21,2026, Elapsed time: 0:00:00
+#  quit -f
+# End time: 19:50:24 on Nov 21,2026, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
