@@ -37,11 +37,60 @@ module tb_scrambler;
       .k_out(rx_k)
   );
 
+  initial clk = 0;
+  always #5 clk = ~clk;
+
+  task send_byte(input [7:0] data, input k);
+    begin
+
+      @(negedge clk);
+
+      tx_data = data;
+      tx_k = k;
+
+    end
+  endtask
+
   initial begin
     $dumpfile("../simulation.vcd");
     $dumpvars(0, tb_scrambler);
 
 
+    resetb = 0;
+    disabl_scram = 0;
+    tx_data = 8'h00;
+    // es data
+    tx_k = 1'b0;
+
+    #25;
+
+    resetb = 1;
+
+    send_byte(8'hBC, 1'b1);
+
+    send_byte(8'h11, 1'b0);
+
+    send_byte(8'h22, 1'b0);
+
+    send_byte(8'h33, 1'b0);
+
+    send_byte(8'h44, 1'b0);
+
+    send_byte(8'h1C, 1'b1);
+
+    send_byte(8'h1C, 1'b1);
+
+    send_byte(8'hAA, 1'b0);
+
+    send_byte(8'hBB, 1'b0);
+
+    send_byte(8'hCC, 1'b0);
+
+    repeat (5) @(posedge clk);
+
+    // @(posedge clk);
+
+    $finish;
 
   end
 endmodule
