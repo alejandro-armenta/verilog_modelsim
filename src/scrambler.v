@@ -57,6 +57,7 @@ module scrambler (
   assign lfsr_int[14] = lfsr[6];
   assign lfsr_int[15] = lfsr[7];
 
+  // este de aqui sincroniza los dos
   assign initialize_scrambler = (data_in == 8'hBC) && (k_in == 1'b1);
   assign pause_scrambler = (data_in == 8'h1C) && (k_in == 1'b1);
 
