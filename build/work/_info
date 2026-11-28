@@ -9,30 +9,54 @@ z2
 !i10f 100
 cModel Technology
 Z0 d/home/alejandro-armenta/Documents/verilog_modelsim
+vbinary_to_gray
+Z1 !s110 1795905430
+!i10b 1
+!s100 l?bb=TiAo;j1oYKDG25P83
+Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+INfKbmbX_R@mE7fDbhn5z;0
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+R0
+w1795905023
+8src/binary_to_gray.v
+Fsrc/binary_to_gray.v
+!i122 0
+L0 1 31
+Z4 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z5 !s108 1795905430.000000
+!s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|src/binary_to_gray.v|
+Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/lfsr_counter.v|src/scrambler.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/top.v|
+!i113 1
+Z7 o-work build/work +acc=rn
+Z8 !s92 -work build/work +acc=rn +incdir+src +incdir+tb
+Z9 tCvgOpt 0
 vcounter
-Z1 !s110 1795754888
+R1
 !i10b 1
 !s100 <EK18D>cLF@6HkSP5lTaV2
-Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
+R2
 I_fJGJiD<k5Ln`zn^WP>XL2
-Z3 VDg1SIo80bB@j0V0VzS_@n1
+R3
 R0
 w1794886383
 8src/counter.v
 Fsrc/counter.v
 !i122 0
 L0 4 107
-Z4 OV;L;2020.1;71
+R4
 r1
 !s85 0
 31
-Z5 !s108 1795754888.000000
-!s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|
-Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/counter.v|src/lfsr_counter.v|src/scrambler.v|src/synthesis.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/top.v|
+R5
+Z10 !s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|src/binary_to_gray.v|
+R6
 !i113 1
-Z7 o-work build/work +acc=rn
-Z8 !s92 -work build/work +acc=rn +incdir+src +incdir+tb
-Z9 tCvgOpt 0
+R7
+R8
+R9
 vlfsr_counter
 R1
 !i10b 1
@@ -51,7 +75,7 @@ r1
 !s85 0
 31
 R5
-Z10 !s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|
+R10
 R6
 !i113 1
 R7
@@ -94,6 +118,30 @@ w1795382936
 Fsrc/scrambler.v
 !i122 0
 L0 4 113
+R4
+r1
+!s85 0
+31
+R5
+R10
+R6
+!i113 1
+R7
+R8
+R9
+vtb_binary_to_gray
+R1
+!i10b 1
+!s100 4Q34gaKKRIER]0YlL7=mI2
+R2
+IEP31_S>3HkQb;F7nWZK8I2
+R3
+R0
+w1795905427
+8tb/tb_binary.v
+Ftb/tb_binary.v
+!i122 0
+L0 3 16
 R4
 r1
 !s85 0
