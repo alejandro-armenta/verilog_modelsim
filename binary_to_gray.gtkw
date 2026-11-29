@@ -1,0 +1,40 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Sun Nov 29 04:29:55 2026
+[*]
+[dumpfile] "/home/alejandro-armenta/Documents/verilog_modelsim/simulation.vcd"
+[dumpfile_mtime] "Sun Nov 29 04:28:09 2026"
+[dumpfile_size] 27706
+[savefile] "/home/alejandro-armenta/Documents/verilog_modelsim/binary_to_gray.gtkw"
+[timestart] 0
+[size] 1920 1080
+[pos] -1 -1
+*-16.295626 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_binary_to_gray.
+[treeopen] tb_binary_to_gray.binary_to_gray_0.
+[treeopen] tb_binary_to_gray.gray_to_binary_0.
+[sst_width] 259
+[signals_width] 362
+[sst_expanded] 1
+[sst_vpaned_height] 525
+@800200
+-binary_to_gray
+@420
+tb_binary_to_gray.binary_to_gray_0.PTR
+@22
+#{tb_binary_to_gray.binary_to_gray_0.binary_value[8:0]} tb_binary_to_gray.binary_to_gray_0.binary_value[8] tb_binary_to_gray.binary_to_gray_0.binary_value[7] tb_binary_to_gray.binary_to_gray_0.binary_value[6] tb_binary_to_gray.binary_to_gray_0.binary_value[5] tb_binary_to_gray.binary_to_gray_0.binary_value[4] tb_binary_to_gray.binary_to_gray_0.binary_value[3] tb_binary_to_gray.binary_to_gray_0.binary_value[2] tb_binary_to_gray.binary_to_gray_0.binary_value[1] tb_binary_to_gray.binary_to_gray_0.binary_value[0]
+#{tb_binary_to_gray.binary_to_gray_0.gray_value[8:0]} tb_binary_to_gray.binary_to_gray_0.gray_value[8] tb_binary_to_gray.binary_to_gray_0.gray_value[7] tb_binary_to_gray.binary_to_gray_0.gray_value[6] tb_binary_to_gray.binary_to_gray_0.gray_value[5] tb_binary_to_gray.binary_to_gray_0.gray_value[4] tb_binary_to_gray.binary_to_gray_0.gray_value[3] tb_binary_to_gray.binary_to_gray_0.gray_value[2] tb_binary_to_gray.binary_to_gray_0.gray_value[1] tb_binary_to_gray.binary_to_gray_0.gray_value[0]
+@1000200
+-binary_to_gray
+@800200
+-gray_to_binary
+@420
+tb_binary_to_gray.gray_to_binary_0.PTR
+@22
+#{tb_binary_to_gray.gray_to_binary_0.binary_value[8:0]} tb_binary_to_gray.gray_to_binary_0.binary_value[8] tb_binary_to_gray.gray_to_binary_0.binary_value[7] tb_binary_to_gray.gray_to_binary_0.binary_value[6] tb_binary_to_gray.gray_to_binary_0.binary_value[5] tb_binary_to_gray.gray_to_binary_0.binary_value[4] tb_binary_to_gray.gray_to_binary_0.binary_value[3] tb_binary_to_gray.gray_to_binary_0.binary_value[2] tb_binary_to_gray.gray_to_binary_0.binary_value[1] tb_binary_to_gray.gray_to_binary_0.binary_value[0]
+@23
+#{tb_binary_to_gray.gray_to_binary_0.gray_value[8:0]} tb_binary_to_gray.gray_to_binary_0.gray_value[8] tb_binary_to_gray.gray_to_binary_0.gray_value[7] tb_binary_to_gray.gray_to_binary_0.gray_value[6] tb_binary_to_gray.gray_to_binary_0.gray_value[5] tb_binary_to_gray.gray_to_binary_0.gray_value[4] tb_binary_to_gray.gray_to_binary_0.gray_value[3] tb_binary_to_gray.gray_to_binary_0.gray_value[2] tb_binary_to_gray.gray_to_binary_0.gray_value[1] tb_binary_to_gray.gray_to_binary_0.gray_value[0]
+@1000200
+-gray_to_binary
+[pattern_trace] 1
+[pattern_trace] 0

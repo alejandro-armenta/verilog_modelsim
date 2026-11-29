@@ -10,7 +10,7 @@ z2
 cModel Technology
 Z0 d/home/alejandro-armenta/Documents/verilog_modelsim
 vbinary_to_gray
-Z1 !s110 1795925203
+Z1 !s110 1795926758
 !i10b 1
 !s100 l?bb=TiAo;j1oYKDG25P83
 Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
@@ -26,9 +26,9 @@ Z4 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z5 !s108 1795925203.000000
-!s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|src/binary_to_gray.v|
-Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/lfsr_counter.v|src/scrambler.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/top.v|
+Z5 !s108 1795926758.000000
+!s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/counter.v|src/binary_to_gray.v|
+Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/gray_to_binary.v|src/lfsr_counter.v|src/scrambler.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/top.v|
 !i113 1
 Z7 o-work build/work +acc=rn
 Z8 !s92 -work build/work +acc=rn +incdir+src +incdir+tb
@@ -51,7 +51,31 @@ r1
 !s85 0
 31
 R5
-Z10 !s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/counter.v|src/binary_to_gray.v|
+Z10 !s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/counter.v|src/binary_to_gray.v|
+R6
+!i113 1
+R7
+R8
+R9
+vgray_to_binary
+R1
+!i10b 1
+!s100 I>jWLF>S>^W;kOVaDJ]623
+R2
+Id<BBcjZh<A_m>C^FmX^4Z0
+R3
+R0
+w1795926187
+8src/gray_to_binary.v
+Fsrc/gray_to_binary.v
+!i122 0
+L0 1 28
+R4
+r1
+!s85 0
+31
+R5
+R10
 R6
 !i113 1
 R7
@@ -132,12 +156,12 @@ R9
 vtb_binary_to_gray
 R1
 !i10b 1
-!s100 4fV7aPn@`Yj;GoRmMkL<D3
+!s100 Xo0Y<VB?1n;7KA>_IgKnz2
 R2
-IQRRFd?IYmLfPD<Q4?F9R`3
+I0?:cl]8f`I`>V?j9OWafM0
 R3
 R0
-w1795925201
+w1795926743
 8tb/tb_binary.v
 Ftb/tb_binary.v
 !i122 0
