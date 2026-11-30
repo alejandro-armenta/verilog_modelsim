@@ -10,7 +10,7 @@ z2
 cModel Technology
 Z0 d/home/alejandro-armenta/Documents/verilog_modelsim
 vbinary_to_gray
-Z1 !s110 1796017699
+Z1 !s110 1796075440
 !i10b 1
 !s100 l?bb=TiAo;j1oYKDG25P83
 Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
@@ -26,9 +26,9 @@ Z4 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z5 !s108 1796017699.000000
-!s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
-Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/decoder.v|src/gray_to_binary.v|src/lfsr_counter.v|src/scrambler.v|src/synch_fifo.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/tb_synch_fifo.v|tb/top.v|
+Z5 !s108 1796075440.000000
+!s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/sram.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
+Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/decoder.v|src/gray_to_binary.v|src/lfsr_counter.v|src/scrambler.v|src/sram.v|src/synch_fifo.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/tb_synch_fifo.v|tb/top.v|
 !i113 1
 Z7 o-work build/work +acc=rn
 Z8 !s92 -work build/work +acc=rn +incdir+src +incdir+tb
@@ -51,7 +51,7 @@ r1
 !s85 0
 31
 R5
-Z10 !s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
+Z10 !s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/sram.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
 R6
 !i113 1
 R7
@@ -177,19 +177,43 @@ R6
 R7
 R8
 R9
+vsram
+R1
+!i10b 1
+!s100 CHSSPh0>WlA1eYREJ@QYj2
+R2
+IOWJUZE`<`JVL<cRg<Z[ER1
+R3
+R0
+w1796075016
+8src/sram.v
+Fsrc/sram.v
+!i122 0
+L0 1 41
+R4
+r1
+!s85 0
+31
+R5
+R10
+R6
+!i113 1
+R7
+R8
+R9
 vsynch_fifo
 R1
 !i10b 1
-!s100 ^M@O6PPNhOA5Ni>WJ71zS0
+!s100 fh5TDoK2C]c2cA7;h`LL20
 R2
-I1n2iV9?0nXY>[<>^a2Ead1
+IG3lWdhTH:i:NE2]eFQO5B3
 R3
 R0
-w1796017697
+w1796075439
 8src/synch_fifo.v
 Fsrc/synch_fifo.v
 !i122 0
-L0 2 41
+L0 2 135
 R4
 r1
 !s85 0
@@ -300,16 +324,16 @@ R9
 vtb_synch_fifo
 R1
 !i10b 1
-!s100 e2G2oHW`_OWah64Y:VzZf3
+!s100 IEeGX9iP_DE35YfYGa_m21
 R2
-IKELekQVDi`[DSXbNK7f5j1
+IfDG^??J9ZHdUATb0lnGBh3
 R3
 R0
-w1796017349
+w1796074169
 8tb/tb_synch_fifo.v
 Ftb/tb_synch_fifo.v
 !i122 0
-L0 1 5
+L0 1 6
 R4
 r1
 !s85 0

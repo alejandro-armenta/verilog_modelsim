@@ -1,0 +1,22 @@
+# vsim -c "+typdelays" work.tb_synch_fifo -do "log -r /*; run -all; quit -f" 
+# Start time: 15:50:41 on Nov 30,2026
+# Loading work.tb_synch_fifo
+# Loading work.synch_fifo
+# Loading work.sram
+# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 10, found 0.
+#    Time: 0 ps  Iteration: 0  Instance: /tb_synch_fifo/dut File: /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v Line: 4
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_clk'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'rstb'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_wren'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_wrdata'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_rden'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_rddata'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_full'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_empty'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_room_avail'.
+# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_data_avail'.
+# log -r /*
+#  run -all
+#  quit -f
+# End time: 15:50:42 on Nov 30,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 11
