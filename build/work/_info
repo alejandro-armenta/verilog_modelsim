@@ -10,7 +10,7 @@ z2
 cModel Technology
 Z0 d/home/alejandro-armenta/Documents/verilog_modelsim
 vbinary_to_gray
-Z1 !s110 1795926758
+Z1 !s110 1796017699
 !i10b 1
 !s100 l?bb=TiAo;j1oYKDG25P83
 Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
@@ -26,9 +26,9 @@ Z4 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z5 !s108 1795926758.000000
-!s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/counter.v|src/binary_to_gray.v|
-Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/gray_to_binary.v|src/lfsr_counter.v|src/scrambler.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/top.v|
+Z5 !s108 1796017699.000000
+!s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
+Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/decoder.v|src/gray_to_binary.v|src/lfsr_counter.v|src/scrambler.v|src/synch_fifo.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/tb_synch_fifo.v|tb/top.v|
 !i113 1
 Z7 o-work build/work +acc=rn
 Z8 !s92 -work build/work +acc=rn +incdir+src +incdir+tb
@@ -51,7 +51,31 @@ r1
 !s85 0
 31
 R5
-Z10 !s107 tb/top.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/counter.v|src/binary_to_gray.v|
+Z10 !s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
+R6
+!i113 1
+R7
+R8
+R9
+vdecoder_7segdisplay
+R1
+!i10b 1
+!s100 z<A>]Dac6GL_GgcgLJk;L2
+R2
+IlDz8QP^EnCDS4_BKlj5VT0
+R3
+R0
+w1795930426
+8src/decoder.v
+Fsrc/decoder.v
+!i122 0
+L0 1 3
+R4
+r1
+!s85 0
+31
+R5
+R10
 R6
 !i113 1
 R7
@@ -60,16 +84,16 @@ R9
 vgray_to_binary
 R1
 !i10b 1
-!s100 I>jWLF>S>^W;kOVaDJ]623
+!s100 a6l:Z^92OHcz10Y?9cV1d3
 R2
-Id<BBcjZh<A_m>C^FmX^4Z0
+IcN^1ifi>DU9<cOmeOLaa80
 R3
 R0
-w1795926187
+w1795926800
 8src/gray_to_binary.v
 Fsrc/gray_to_binary.v
 !i122 0
-L0 1 28
+L0 1 26
 R4
 r1
 !s85 0
@@ -142,6 +166,30 @@ w1795382936
 Fsrc/scrambler.v
 !i122 0
 L0 4 113
+R4
+r1
+!s85 0
+31
+R5
+R10
+R6
+!i113 1
+R7
+R8
+R9
+vsynch_fifo
+R1
+!i10b 1
+!s100 ^M@O6PPNhOA5Ni>WJ71zS0
+R2
+I1n2iV9?0nXY>[<>^a2Ead1
+R3
+R0
+w1796017697
+8src/synch_fifo.v
+Fsrc/synch_fifo.v
+!i122 0
+L0 2 41
 R4
 r1
 !s85 0
@@ -238,6 +286,30 @@ w1795371939
 Ftb/tb_scrambler.v
 !i122 0
 L0 3 107
+R4
+r1
+!s85 0
+31
+R5
+R10
+R6
+!i113 1
+R7
+R8
+R9
+vtb_synch_fifo
+R1
+!i10b 1
+!s100 e2G2oHW`_OWah64Y:VzZf3
+R2
+IKELekQVDi`[DSXbNK7f5j1
+R3
+R0
+w1796017349
+8tb/tb_synch_fifo.v
+Ftb/tb_synch_fifo.v
+!i122 0
+L0 1 5
 R4
 r1
 !s85 0
