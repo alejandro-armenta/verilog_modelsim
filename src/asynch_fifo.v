@@ -69,11 +69,13 @@ module asynch_fifo #(
 
   // ///////////////////////////////////////////
 
-  output fifo_full;
-  output fifo_empty;
+  output fifo_full;  //senal de fifo llena.
+  output fifo_empty;  //senal de fifo vacia.
 
-  output [FIFO_PTR:0] room_avail;
-  output [FIFO_PTR:0] data_avail;
+  output [FIFO_PTR:0] room_avail;  //numero de elementos vacios dentro del fifo.
+  output [FIFO_PTR:0] data_avail;  //numero de elementos dentro del fifo.
+
+
 
 
 endmodule
