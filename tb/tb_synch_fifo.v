@@ -95,7 +95,7 @@ module tb_synch_fifo;
   end
 
   initial begin
-    $monitor("%t %h %h", $time, fifo_wrdata, fifo_rddata);
+    // $monitor("%t %h %h", $time, fifo_wrdata, fifo_rddata);
   end
 
 endmodule

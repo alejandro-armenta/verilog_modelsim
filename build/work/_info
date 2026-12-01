@@ -10,7 +10,7 @@ z2
 cModel Technology
 Z0 d/home/alejandro-armenta/Documents/verilog_modelsim
 vbinary_to_gray
-Z1 !s110 1796097290
+Z1 !s110 1796097616
 !i10b 1
 !s100 l?bb=TiAo;j1oYKDG25P83
 Z2 !s11b Dg1SIo80bB@j0V0VzS_@n1
@@ -26,7 +26,7 @@ Z4 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z5 !s108 1796097290.000000
+Z5 !s108 1796097616.000000
 !s107 tb/top.v|tb/tb_synch_fifo.v|tb/tb_scrambler.v|tb/tb_lfsr_counter.v|tb/tb_counter.v|tb/tb_binary.v|src/synthesis.v|src/synch_fifo.v|src/sram.v|src/scrambler.v|src/lfsr_counter.v|src/gray_to_binary.v|src/decoder.v|src/counter.v|src/binary_to_gray.v|
 Z6 !s90 -work|build/work|+acc=rn|+incdir+src|+incdir+tb|src/binary_to_gray.v|src/counter.v|src/decoder.v|src/gray_to_binary.v|src/lfsr_counter.v|src/scrambler.v|src/sram.v|src/synch_fifo.v|src/synthesis.v|tb/tb_binary.v|tb/tb_counter.v|tb/tb_lfsr_counter.v|tb/tb_scrambler.v|tb/tb_synch_fifo.v|tb/top.v|
 !i113 1
@@ -324,12 +324,12 @@ R9
 vtb_synch_fifo
 R1
 !i10b 1
-!s100 [6VkhK:Q_1UCADVNgaBZg1
+!s100 b:E;iWF7fdK`15dKXj_@90
 R2
-IBjjd@Poe>683cJG=d4O2:1
+IfkU:i701d=8F0Ffj4Z1Rn1
 R3
 R0
-w1796097289
+w1796097556
 8tb/tb_synch_fifo.v
 Ftb/tb_synch_fifo.v
 !i122 0
