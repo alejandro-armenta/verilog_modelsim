@@ -1,0 +1,79 @@
+module asynch_fifo #(
+    parameter FIFO_PTR = 4,
+    FIFO_WIDTH = 32
+) (
+    wrclk,
+
+    rstb_wrclk,
+
+    write_en,
+
+    write_data,
+
+    snapshot_wrptr,
+
+    rollback_wrptr,
+
+    reset_wrptr,
+
+    rdclk,
+
+    rstb_rdclk,
+
+    read_en,
+
+    read_data,
+
+    snapshot_rdptr,
+
+    rollback_rdptr,
+
+    reset_rdptr,
+
+    fifo_full,
+    fifo_empty,
+
+    room_avail,
+    data_avail
+);
+
+  input wrclk;  //senal del clock de escritura.
+
+  input rstb_wrclk;  //resetear el estado de las variables dependientes al wrclk.
+
+  input write_en;  //abilitar escritura de datos al fifo.
+
+  input [FIFO_WIDTH-1:0] write_data;  //datos de escritura ENTRADA.
+
+  input snapshot_wrptr;  //make a snapshot of write pointer at that instant
+
+  input rollback_wrptr;  //reset to snapshot write pointer
+
+  input reset_wrptr;  //reset write pointer to zero.
+
+  // ///////////////////////////////////////////
+
+  input rdclk;  //senal del clock de lectura.
+
+  input rstb_rdclk;  //resetear el estado de las variables dependientes al read clock.
+
+  input read_en;  //abilitar lectura de datos al fifo.
+
+  output [FIFO_WIDTH-1:0] read_data;  //datos de lectura SALIDA.
+
+  input snapshot_rdptr;  //make a snapshot of read pointer at that instant
+
+  input rollback_rdptr;  //reset to snapshot read pointer
+
+  input reset_rdptr;  //reset read pointer to zero.
+
+  // ///////////////////////////////////////////
+
+  output fifo_full;
+  output fifo_empty;
+
+  output [FIFO_PTR:0] room_avail;
+  output [FIFO_PTR:0] data_avail;
+
+
+endmodule
