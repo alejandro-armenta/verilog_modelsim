@@ -33,9 +33,31 @@ module sram #(
     if (wren) mem[wrptr] <= wrdata;
   end
 
-
   always @(posedge rdclk) begin
     if (rden) rddata <= mem[rdptr];
   end
+
+  initial begin : initialization
+
+    integer i;
+
+    for (i = 0; i < DEPTH; i = i + 1) begin
+      mem[i] = 'd0;
+    end
+
+  end
+
+  task dump_mem;
+
+    begin : debugging
+
+      integer i;
+
+      for (i = 0; i < DEPTH; i = i + 1) begin
+        $displayh(mem[i]);
+      end
+
+    end
+  endtask
 
 endmodule

@@ -1,22 +1,56 @@
-# vsim -c "+typdelays" work.tb_synch_fifo -do "log -r /*; run -all; quit -f" 
-# Start time: 15:50:41 on Nov 30,2026
+# vsim -c -voptargs="+acc" "+typdelays" work.tb_synch_fifo -do "log -r /*; run -all; quit -f" 
+# Start time: 21:04:54 on Nov 30,2026
 # Loading work.tb_synch_fifo
 # Loading work.synch_fifo
 # Loading work.sram
-# ** Warning: (vsim-2685) [TFMPC] - Too few port connections for 'dut'.  Expected 10, found 0.
-#    Time: 0 ps  Iteration: 0  Instance: /tb_synch_fifo/dut File: /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v Line: 4
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_clk'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'rstb'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_wren'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_wrdata'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_rden'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_rddata'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_full'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_empty'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_room_avail'.
-# ** Warning: (vsim-3722) /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(4): [TFMPC] - Missing connection for port 'fifo_data_avail'.
 # log -r /*
 #  run -all
-#  quit -f
-# End time: 15:50:42 on Nov 30,2026, Elapsed time: 0:00:01
-# Errors: 0, Warnings: 11
+# 01
+# 00000000
+# 00000000
+# 00000000
+# 00000000
+# 00000000
+# 00000000
+# 00000000
+# 00000000
+# 00000001
+# 00000002
+# 00000003
+# 00000004
+# 00000005
+# 00000006
+# 00000007
+# 00000008
+# 10
+#                  106          1
+#                  116          2
+#                  126          3
+#                  136          4
+#                  146          5
+#                  156          6
+#                  166          7
+#                  176          8
+#                  186          8
+# 01
+# 00000001
+# 00000002
+# 00000003
+# 00000004
+# 00000005
+# 00000006
+# 00000007
+# 00000008
+# 0000000a
+# 0000000b
+# 0000000c
+# 0000000d
+# 0000000e
+# 0000000f
+# 00000010
+# 00000011
+# 10
+# ** Note: $finish    : /home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v(131)
+#    Time: 326 ns  Iteration: 0  Instance: /tb_synch_fifo
+# End time: 21:04:54 on Nov 30,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

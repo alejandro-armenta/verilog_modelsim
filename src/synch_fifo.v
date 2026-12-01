@@ -15,9 +15,6 @@ module synch_fifo #(
     fifo_data_avail
 );
 
-  localparam FIFO_DEPTH = 1 << FIFO_PTR;
-  localparam FIFO_DEPTH_MINUS1 = FIFO_DEPTH - 1;
-
   input fifo_clk;
   input rstb;
 
@@ -34,6 +31,8 @@ module synch_fifo #(
   output [FIFO_PTR:0] fifo_room_avail;
   output [FIFO_PTR:0] fifo_data_avail;
 
+  localparam FIFO_DEPTH = 1 << FIFO_PTR;
+  localparam FIFO_DEPTH_MINUS1 = FIFO_DEPTH - 1;
 
   reg [FIFO_PTR-1:0] wr_ptr, wr_ptr_nxt;
   reg [FIFO_PTR-1:0] rd_ptr, rd_ptr_nxt;
@@ -76,6 +75,8 @@ module synch_fifo #(
 
   end
 
+  // es un gusano
+  // este es un valor absoluto
 
   always @(*) begin
 
@@ -92,6 +93,8 @@ module synch_fifo #(
   assign fifo_empty_nxt = (num_entries_nxt == 0);
   assign fifo_room_avail_nxt = FIFO_DEPTH - num_entries_nxt;
   assign fifo_data_avail = num_entries;
+
+  // aca tu controlas los punteros
 
   always @(posedge fifo_clk or negedge rstb) begin
 
@@ -117,6 +120,8 @@ module synch_fifo #(
     end
 
   end
+
+  // aqui tu controlas la data
 
   sram #(
       .FIFO_PTR  (FIFO_PTR),
