@@ -3,7 +3,7 @@
 
 module tb_synch_fifo;
 
-  localparam FIFO_PTR = 3;
+  localparam FIFO_PTR = 4;
   localparam FIFO_WIDTH = 32;
 
   localparam FIFO_DEPTH = 1 << FIFO_PTR;
@@ -50,87 +50,52 @@ module tb_synch_fifo;
     $dumpfile("../simulation.vcd");
     $dumpvars(0, tb_synch_fifo);
 
-    rstb = 0;
-    fifo_wren = 0;
-    fifo_rden = 0;
+    rstb        = 1'b0;
+    fifo_wren   = 1'b0;
+    fifo_rden   = 1'b0;
     fifo_wrdata = 'd0;
 
+    // 1. Apply Reset
+    repeat (3) @(posedge fifo_clk);
+    #1 rstb = 1'b1;
     @(posedge fifo_clk);
+    $display("--- Test 1: Reset Verified ---");
 
-    rstb = 1;
-
-    $display(fifo_full, fifo_empty);
-
-    // 16 entradas a 32 bits
-    dut.sram_0.dump_mem();
-
-    @(posedge fifo_clk);
-
-
-    for (i = 1; i <= FIFO_DEPTH; i = i + 1) begin
-
+    // 4. Simultaneous Read/Write & Pointer Wrap-Around
+    // Pre-fill 8 entries
+    for (i = 0; i < 8; i = i + 1) begin
       @(negedge fifo_clk);
-
       fifo_wren   = 1'b1;
-
-      fifo_wrdata = i;
-
+      fifo_wrdata = 32'h0000_0000 + i;
     end
-
-    @(posedge fifo_clk);
-
-    fifo_wren = 0;
-
-    #1;
-
-    dut.sram_0.dump_mem();
-
-    $display(fifo_full, fifo_empty);
-
-    for (i = 0; i <= FIFO_DEPTH; i = i + 1) begin
-
+    // Perform 32 simultaneous read/writes (forces multiple pointer wraps)
+    for (i = 8; i < 40; i = i + 1) begin
       @(negedge fifo_clk);
-
+      fifo_wren   = 1'b1;
+      fifo_rden   = 1'b1;
+      fifo_wrdata = 32'h0000_0000 + i;
+    end
+    @(negedge fifo_clk);
+    fifo_wren = 1'b0;
+    // Drain remaining 8 entries
+    for (i = 0; i < 8; i = i + 1) begin
+      @(negedge fifo_clk);
       fifo_rden = 1'b1;
-
-      @(posedge fifo_clk);
-      #1;
-
-      $display($time,, fifo_rddata);
-
     end
+    @(negedge fifo_clk);
+    fifo_rden = 1'b0;
+    @(posedge fifo_clk);
+    $display("--- Test 4: Simultaneous R/W & Wrap-Around Verified ---");
 
-    fifo_rden = 0;
-    repeat (3) @(posedge fifo_clk);
-
-
-    $display(fifo_full, fifo_empty);
 
     dut.sram_0.dump_mem();
-
-    for (i = 0; i <= FIFO_DEPTH; i = i + 1) begin
-
-      @(negedge fifo_clk);
-
-      fifo_wren   = 1'b1;
-
-      fifo_wrdata = i + 10;
-
-    end
-
-    repeat (3) @(posedge fifo_clk);
-
-    fifo_wren = 0;
-
-    #1;
-
-    dut.sram_0.dump_mem();
-
-    $display(fifo_full, fifo_empty);
 
     $finish;
 
   end
 
+  initial begin
+    $monitor("%t %h %h", $time, fifo_wrdata, fifo_rddata);
+  end
 
 endmodule

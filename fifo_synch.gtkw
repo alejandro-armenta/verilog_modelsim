@@ -1,22 +1,22 @@
 [*]
 [*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
-[*] Tue Dec  1 02:33:41 2026
+[*] Tue Dec  1 03:56:50 2026
 [*]
 [dumpfile] "/home/alejandro-armenta/Documents/verilog_modelsim/simulation.vcd"
-[dumpfile_mtime] "Tue Dec  1 02:29:56 2026"
-[dumpfile_size] 9927
+[dumpfile_mtime] "Tue Dec  1 03:54:51 2026"
+[dumpfile_size] 13764
 [savefile] "/home/alejandro-armenta/Documents/verilog_modelsim/fifo_synch.gtkw"
-[timestart] 178070
-[size] 1920 1004
+[timestart] 477970
+[size] 1920 1033
 [pos] -1 -1
-*-11.403590 185000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-13.084633 479830 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [treeopen] tb_synch_fifo.
 [treeopen] tb_synch_fifo.dut.
 [sst_width] 259
 [signals_width] 326
 [sst_expanded] 1
-[sst_vpaned_height] 300
-@800200
+[sst_vpaned_height] 310
+@c00200
 -sram
 @420
 tb_synch_fifo.dut.sram_0.DEPTH
@@ -38,7 +38,7 @@ tb_synch_fifo.dut.sram_0.wrclk
 tb_synch_fifo.dut.sram_0.wren
 @22
 #{tb_synch_fifo.dut.sram_0.wrptr[3:0]} tb_synch_fifo.dut.sram_0.wrptr[2] tb_synch_fifo.dut.sram_0.wrptr[1] tb_synch_fifo.dut.sram_0.wrptr[0]
-@1000200
+@1401200
 -sram
 @800200
 -top
@@ -55,12 +55,13 @@ tb_synch_fifo.fifo_clk
 @28
 tb_synch_fifo.fifo_empty
 tb_synch_fifo.fifo_full
-@22
+@24
 #{tb_synch_fifo.fifo_rddata[31:0]} tb_synch_fifo.fifo_rddata[31] tb_synch_fifo.fifo_rddata[30] tb_synch_fifo.fifo_rddata[29] tb_synch_fifo.fifo_rddata[28] tb_synch_fifo.fifo_rddata[27] tb_synch_fifo.fifo_rddata[26] tb_synch_fifo.fifo_rddata[25] tb_synch_fifo.fifo_rddata[24] tb_synch_fifo.fifo_rddata[23] tb_synch_fifo.fifo_rddata[22] tb_synch_fifo.fifo_rddata[21] tb_synch_fifo.fifo_rddata[20] tb_synch_fifo.fifo_rddata[19] tb_synch_fifo.fifo_rddata[18] tb_synch_fifo.fifo_rddata[17] tb_synch_fifo.fifo_rddata[16] tb_synch_fifo.fifo_rddata[15] tb_synch_fifo.fifo_rddata[14] tb_synch_fifo.fifo_rddata[13] tb_synch_fifo.fifo_rddata[12] tb_synch_fifo.fifo_rddata[11] tb_synch_fifo.fifo_rddata[10] tb_synch_fifo.fifo_rddata[9] tb_synch_fifo.fifo_rddata[8] tb_synch_fifo.fifo_rddata[7] tb_synch_fifo.fifo_rddata[6] tb_synch_fifo.fifo_rddata[5] tb_synch_fifo.fifo_rddata[4] tb_synch_fifo.fifo_rddata[3] tb_synch_fifo.fifo_rddata[2] tb_synch_fifo.fifo_rddata[1] tb_synch_fifo.fifo_rddata[0]
 @28
 tb_synch_fifo.fifo_rden
 @22
 #{tb_synch_fifo.fifo_room_avail[3:0]} tb_synch_fifo.fifo_room_avail[3] tb_synch_fifo.fifo_room_avail[2] tb_synch_fifo.fifo_room_avail[1] tb_synch_fifo.fifo_room_avail[0]
+@24
 tb_synch_fifo.fifo_wrdata[31:0]
 @28
 tb_synch_fifo.fifo_wren
@@ -70,16 +71,16 @@ tb_synch_fifo.i
 tb_synch_fifo.rstb
 @1000200
 -top
-@800200
--fifo
 @c00201
+-fifo
+@c00200
 -constants
 @420
 tb_synch_fifo.dut.FIFO_DEPTH
 tb_synch_fifo.dut.FIFO_DEPTH_MINUS1
 tb_synch_fifo.dut.FIFO_PTR
 tb_synch_fifo.dut.FIFO_WIDTH
-@1401201
+@1401200
 -constants
 @28
 tb_synch_fifo.dut.fifo_clk
@@ -95,23 +96,14 @@ tb_synch_fifo.dut.fifo_full_nxt
 @28
 tb_synch_fifo.dut.fifo_rden
 @22
-tb_synch_fifo.dut.fifo_room_avail[3:0]
 #{tb_synch_fifo.dut.fifo_room_avail_nxt[3:0]} tb_synch_fifo.dut.fifo_room_avail_nxt[3] tb_synch_fifo.dut.fifo_room_avail_nxt[2] tb_synch_fifo.dut.fifo_room_avail_nxt[1] tb_synch_fifo.dut.fifo_room_avail_nxt[0]
 #{tb_synch_fifo.dut.fifo_wrdata[31:0]} tb_synch_fifo.dut.fifo_wrdata[31] tb_synch_fifo.dut.fifo_wrdata[30] tb_synch_fifo.dut.fifo_wrdata[29] tb_synch_fifo.dut.fifo_wrdata[28] tb_synch_fifo.dut.fifo_wrdata[27] tb_synch_fifo.dut.fifo_wrdata[26] tb_synch_fifo.dut.fifo_wrdata[25] tb_synch_fifo.dut.fifo_wrdata[24] tb_synch_fifo.dut.fifo_wrdata[23] tb_synch_fifo.dut.fifo_wrdata[22] tb_synch_fifo.dut.fifo_wrdata[21] tb_synch_fifo.dut.fifo_wrdata[20] tb_synch_fifo.dut.fifo_wrdata[19] tb_synch_fifo.dut.fifo_wrdata[18] tb_synch_fifo.dut.fifo_wrdata[17] tb_synch_fifo.dut.fifo_wrdata[16] tb_synch_fifo.dut.fifo_wrdata[15] tb_synch_fifo.dut.fifo_wrdata[14] tb_synch_fifo.dut.fifo_wrdata[13] tb_synch_fifo.dut.fifo_wrdata[12] tb_synch_fifo.dut.fifo_wrdata[11] tb_synch_fifo.dut.fifo_wrdata[10] tb_synch_fifo.dut.fifo_wrdata[9] tb_synch_fifo.dut.fifo_wrdata[8] tb_synch_fifo.dut.fifo_wrdata[7] tb_synch_fifo.dut.fifo_wrdata[6] tb_synch_fifo.dut.fifo_wrdata[5] tb_synch_fifo.dut.fifo_wrdata[4] tb_synch_fifo.dut.fifo_wrdata[3] tb_synch_fifo.dut.fifo_wrdata[2] tb_synch_fifo.dut.fifo_wrdata[1] tb_synch_fifo.dut.fifo_wrdata[0]
 @28
 tb_synch_fifo.dut.fifo_wren
-@22
-tb_synch_fifo.dut.num_entries[3:0]
-tb_synch_fifo.dut.num_entries_nxt[3:0]
-@28
-tb_synch_fifo.dut.rd_ptr[2:0]
-tb_synch_fifo.dut.rd_ptr_nxt[2:0]
 tb_synch_fifo.dut.rstb
 tb_synch_fifo.dut.safe_rden
 tb_synch_fifo.dut.safe_wren
-tb_synch_fifo.dut.wr_ptr[2:0]
-tb_synch_fifo.dut.wr_ptr_nxt[2:0]
-@1000200
+@1401201
 -fifo
 [pattern_trace] 1
 [pattern_trace] 0

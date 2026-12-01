@@ -1,0 +1,25 @@
+"filename", "language", "SystemVerilog", "JSON with Comments", "Shell Script", "comment", "blank", "total"
+"/home/alejandro-armenta/Documents/verilog_modelsim/build.sh", "Shell Script", 0, 0, 4, 0, 2, 6
+"/home/alejandro-armenta/Documents/verilog_modelsim/fifo_temp.v", "SystemVerilog", 82, 0, 0, 10, 13, 105
+"/home/alejandro-armenta/Documents/verilog_modelsim/format.sh", "Shell Script", 0, 0, 2, 1, 2, 5
+"/home/alejandro-armenta/Documents/verilog_modelsim/gtkwave.sh", "Shell Script", 0, 0, 1, 0, 0, 1
+"/home/alejandro-armenta/Documents/verilog_modelsim/run.sh", "Shell Script", 0, 0, 2, 0, 0, 2
+"/home/alejandro-armenta/Documents/verilog_modelsim/sram_temp.v", "SystemVerilog", 26, 0, 0, 3, 6, 35
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/binary_to_gray.v", "SystemVerilog", 17, 0, 0, 3, 12, 32
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/counter.v", "SystemVerilog", 55, 0, 0, 5, 51, 111
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/decoder.v", "SystemVerilog", 2, 0, 0, 0, 2, 4
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/gray_to_binary.v", "SystemVerilog", 17, 0, 0, 1, 9, 27
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/lfsr_counter.v", "SystemVerilog", 28, 0, 0, 4, 20, 52
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/scrambler.v", "SystemVerilog", 77, 0, 0, 8, 32, 117
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/sram.v", "SystemVerilog", 45, 0, 0, 0, 19, 64
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/synch_fifo.v", "SystemVerilog", 92, 0, 0, 7, 43, 142
+"/home/alejandro-armenta/Documents/verilog_modelsim/src/synthesis.v", "SystemVerilog", 35, 0, 0, 0, 28, 63
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_binary.v", "SystemVerilog", 37, 0, 0, 0, 17, 54
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_counter.v", "SystemVerilog", 60, 0, 0, 0, 33, 93
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_lfsr_counter.v", "SystemVerilog", 30, 0, 0, 0, 18, 48
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_scrambler.v", "SystemVerilog", 69, 0, 0, 1, 40, 110
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb/tb_synch_fifo.v", "SystemVerilog", 83, 0, 0, 1, 53, 137
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb/top.v", "SystemVerilog", 45, 0, 0, 2, 30, 77
+"/home/alejandro-armenta/Documents/verilog_modelsim/tb_temp.v", "SystemVerilog", 182, 0, 0, 29, 25, 236
+"/home/alejandro-armenta/Documents/verilog_modelsim/verilog_modelsim.code-workspace", "JSON with Comments", 0, 18, 0, 0, 0, 18
+"Total", "-", 982, 18, 9, 75, 455, 1539
