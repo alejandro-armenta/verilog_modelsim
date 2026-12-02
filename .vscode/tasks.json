@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "presentation": {
         "focus": false,
-        "reveal": "never"
+        "reveal": "always"
   },
   "tasks": [
     {

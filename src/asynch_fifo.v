@@ -2,155 +2,106 @@ module asynch_fifo #(
     parameter FIFO_PTR = 4,
     FIFO_WIDTH = 32
 ) (
-    wrclk,
+    input wire wrclk,
 
-    rstb_wrclk,
+    input wire rstb_wrclk,
 
-    write_en,
+    input wire write_en,
 
-    write_data,
+    input wire [FIFO_WIDTH-1:0] write_data,
 
-    snapshot_wrptr,
+    input wire snapshot_wrptr,
 
-    rollback_wrptr,
+    input wire rollback_wrptr,
 
-    reset_wrptr,
+    input wire reset_wrptr,
 
-    rdclk,
+    input wire rdclk,
 
-    rstb_rdclk,
+    input wire rstb_rdclk,
 
-    read_en,
+    input wire read_en,
 
-    read_data,
+    output wire [FIFO_WIDTH-1:0] read_data,
 
-    snapshot_rdptr,
+    input wire snapshot_rdptr,
 
-    rollback_rdptr,
+    input wire rollback_rdptr,
 
-    reset_rdptr,
+    input wire reset_rdptr,
 
-    fifo_full,
+    output reg fifo_full,
 
-    fifo_empty,
+    output reg fifo_empty,
 
-    room_avail,
+    output reg [FIFO_PTR:0] room_avail,
 
-    data_avail
+    output reg [FIFO_PTR:0] data_avail
 );
-
-  input wrclk;  //senal del clock de escritura.
-
-  input rstb_wrclk;  //resetear el estado de las variables dependientes al wrclk.
-
-  input write_en;  //abilitar escritura de datos al fifo.
-
-  input [FIFO_WIDTH-1:0] write_data;  //datos de escritura ENTRADA.
-
-  input snapshot_wrptr;  //make a snapshot of write pointer at that instant
-
-  input rollback_wrptr;  //reset to snapshot write pointer
-
-  input reset_wrptr;  //reset write pointer to zero.
-
-  // ///////////////////////////////////////////
-
-  input rdclk;  //senal del clock de lectura.
-
-  input rstb_rdclk;  //resetear el estado de las variables dependientes al read clock.
-
-  input read_en;  //abilitar lectura de datos al fifo.
-
-  output [FIFO_WIDTH-1:0] read_data;  //datos de lectura SALIDA.
-
-  input snapshot_rdptr;  //make a snapshot of read pointer at that instant
-
-  input rollback_rdptr;  //reset to snapshot read pointer
-
-  input reset_rdptr;  //reset read pointer to zero.
-
-  // ///////////////////////////////////////////
-
-  output fifo_full;  //senal de fifo llena.
-
-  output fifo_empty;  //senal de fifo vacia.
-
-  output [FIFO_PTR:0] room_avail;  //numero de elementos vacios dentro del fifo.
-
-  output [FIFO_PTR:0] data_avail;  //numero de elementos dentro del fifo.
 
   localparam FIFO_DEPTH = 1 << FIFO_PTR;
 
   localparam FIFO_TWICEDEPTH_MINUS1 = (2 * FIFO_DEPTH) - 1;
 
-  // punteros reales
+  wire safe_write_en = write_en && !fifo_full;
 
-  // ////////////////////////////////////////////
+  wire safe_read_en = read_en && !fifo_empty;
 
-  // escritura
+  // begin write logic
+  // ////////////////////////////////////////////////////////////////////////////////////////
 
   reg [FIFO_PTR:0] wr_ptr_wab, wr_ptr_wab_nxt;  //registro de punteros con wraparaound bit
 
-  reg [FIFO_PTR:0] room_avail;  //registro para numero de elementos vacios dentro del fifo.
+  reg  [  FIFO_PTR:0] wr_ptr_snapshot_value;  //registro para valor guardado de snapshot
 
-  wire [FIFO_PTR:0] room_avail_nxt;  //wire para numero de elementos vacios dentro del fifo.
-
-  reg [FIFO_PTR:0] wr_ptr_snapshot_value;  //registro para valor guardado de snapshot
-
-  wire [FIFO_PTR:0] wr_ptr_snapshot_value_nxt;  //wire para valor guardado de snapshot
-
-  reg fifo_full;  //registro para senal de fifo llena.
-
-  wire fifo_full_nxt;  //wire para senal de fifo llena.
+  wire [  FIFO_PTR:0] wr_ptr_snapshot_value_nxt;  //wire para valor guardado de snapshot
 
   wire [FIFO_PTR-1:0] wr_ptr;  // wire para puntero original
 
-  // ////////////////////////////////////////////
-
-  // lectura
-
-  reg [FIFO_PTR:0] rd_ptr_wab, rd_ptr_wab_nxt;  //registro de punteros con wraparaound bit
-
-  reg [FIFO_PTR:0] data_avail;  //registro para numero de elementos dentro del fifo.
-
-  wire [FIFO_PTR:0] data_avail_nxt;  //wire para numero de elementos dentro del fifo.
-
-  reg [FIFO_PTR:0] rd_ptr_snapshot_value;  //registro para valor guardado de snapshot
-
-  wire [FIFO_PTR:0] rd_ptr_snapshot_value_nxt;  //wire para valor guardado de snapshot
-
-  reg fifo_empty;  //registro para senal de fifo vacia.
-
-  wire fifo_empty_nxt;  //wire para senal de fifo vacia.
-
-  wire [FIFO_PTR-1:0] rd_ptr;  // wire para puntero original
-
+  assign wr_ptr_snapshot_value_nxt = snapshot_wrptr ? wr_ptr_wab : wr_ptr_snapshot_value;
 
   always @(*) begin
 
+    wr_ptr_wab_nxt = wr_ptr_wab;
+
+    if (reset_wrptr) wr_ptr_wab_nxt = 'd0;
+
+    else if (rollback_wrptr) wr_ptr_wab_nxt = wr_ptr_snapshot_value;
+
+    else if (safe_write_en && (wr_ptr_wab == FIFO_TWICEDEPTH_MINUS1)) wr_ptr_wab_nxt = 'd0;
+
+    else if (safe_write_en) wr_ptr_wab_nxt = wr_ptr_wab + 1;
+
   end
 
+  always @(posedge wrclk or negedge rstb_wrclk) begin
 
-  // write logic
-  // /////////////////////////////////////////////
+    if (!rstb_wrclk) begin
 
-  // no puedes copiar el ligero
+      wr_ptr_wab <= 'd0;
+      wr_ptr_snapshot_value <= 'd0;
 
-  assign wr_ptr_snapshot_value_nxt = snapshot_wrptr ? wr_ptr_wab : wr_ptr_snapshot_value;
+    end else begin
 
-  // TODO: finish this 
-  binary_to_gray #(
-      .PTR(FIFO_PTR)
-  ) binary_to_gray_wr (
-      .binary_value(),
-      .gray_value  ()
-  );
+      wr_ptr_wab <= wr_ptr_wab_nxt;
+      wr_ptr_snapshot_value <= wr_ptr_snapshot_value_nxt;
+
+    end
+
+  end
 
   reg  [FIFO_PTR:0] wr_ptr_wab_gray;
 
   wire [FIFO_PTR:0] wr_ptr_wab_gray_nxt;
 
-  always @(posedge wrclk or negedge rstb_wrclk) begin : flop_wrclk
+  binary_to_gray #(
+      .PTR(FIFO_PTR)
+  ) binary_to_gray_wr (
+      .binary_value(wr_ptr_wab_nxt),
+      .gray_value  (wr_ptr_wab_gray_nxt)
+  );
+
+  always @(posedge wrclk or negedge rstb_wrclk) begin : flopbeforetransitiontoreaddomain
 
     if (!rstb_wrclk) begin
 
@@ -162,7 +113,7 @@ module asynch_fifo #(
 
     end
 
-  end : flop_wrclk
+  end : flopbeforetransitiontoreaddomain
 
   reg [FIFO_PTR:0] wr_ptr_wab_gray_sync1;
 
@@ -205,24 +156,64 @@ module asynch_fifo #(
 
   end : write_pointer_rdclk
 
-  // read logic
-  // /////////////////////////////////////////////
+  // end write logic
+  // ////////////////////////////////////////////////////////////////////////////////////////
 
-  // no puedes copiar el ligero
+
+  // begin read logic
+  // ////////////////////////////////////////////////////////////////////////////////////////
+
+  reg [FIFO_PTR:0] rd_ptr_wab, rd_ptr_wab_nxt;  //registro de punteros con wraparaound bit
+
+  reg  [  FIFO_PTR:0] rd_ptr_snapshot_value;  //registro para valor guardado de snapshot
+
+  wire [  FIFO_PTR:0] rd_ptr_snapshot_value_nxt;  //wire para valor guardado de snapshot
+
+  wire [FIFO_PTR-1:0] rd_ptr;  // wire para puntero original
 
   assign rd_ptr_snapshot_value_nxt = snapshot_rdptr ? rd_ptr_wab : rd_ptr_snapshot_value;
 
-  // TODO: finish this 
-  binary_to_gray #(
-      .PTR(FIFO_PTR)
-  ) binary_to_gray_rd (
-      .binary_value(),
-      .gray_value  ()
-  );
+  always @(*) begin
+
+    rd_ptr_wab_nxt = rd_ptr_wab;
+
+    if (reset_rdptr) rd_ptr_wab_nxt = 'd0;
+
+    else if (rollback_rdptr) rd_ptr_wab_nxt = rd_ptr_snapshot_value;
+
+    // este es un rollback
+    else if (read_en && (rd_ptr_wab == FIFO_TWICEDEPTH_MINUS1)) rd_ptr_wab_nxt = 'd0;
+
+    else if (read_en) rd_ptr_wab_nxt = rd_ptr_wab + 1;
+
+  end
+
+  always @(posedge rdclk or negedge rstb_rdclk) begin
+
+    if (!rstb_rdclk) begin
+
+      rd_ptr_wab <= 'd0;
+      rd_ptr_snapshot_value <= 'd0;
+
+    end else begin
+
+      rd_ptr_wab <= rd_ptr_wab_nxt;
+      rd_ptr_snapshot_value <= rd_ptr_snapshot_value_nxt;
+
+    end
+
+  end
 
   reg  [FIFO_PTR:0] rd_ptr_wab_gray;
 
   wire [FIFO_PTR:0] rd_ptr_wab_gray_nxt;
+
+  binary_to_gray #(
+      .PTR(FIFO_PTR)
+  ) binary_to_gray_rd (
+      .binary_value(rd_ptr_wab_nxt),
+      .gray_value  (rd_ptr_wab_gray_nxt)
+  );
 
   always @(posedge rdclk or negedge rstb_rdclk) begin : flop_rdclk
 
@@ -280,9 +271,30 @@ module asynch_fifo #(
 
   end : read_pointer_wrclk
 
-  // /////////////////////////////////////////////
+  // end read logic
+  // ////////////////////////////////////////////////////////////////////////////////////////
 
-  //                        estas son las reales estas son las transformadas
+  assign wr_ptr = wr_ptr_wab[FIFO_PTR-1:0];
+  assign rd_ptr = rd_ptr_wab[FIFO_PTR-1:0];
+
+  sram #(
+      .FIFO_PTR  (FIFO_PTR),
+      .FIFO_WIDTH(FIFO_WIDTH)
+  ) sram_0 (
+      .wrclk (wrclk),
+      .wren  (write_en),
+      .rden  (read_en),
+      .rdclk (rdclk),
+      .wrptr (wr_ptr),
+      .rdptr (rd_ptr),
+      .wrdata(write_data),
+      .rddata(read_data)
+  );
+
+
+  // begin comparison
+  // ////////////////////////////////////////////////////////////////////////////////////////
+
 
   assign fifo_full_nxt  = (wr_ptr_wab_nxt[FIFO_PTR] != rd_ptr_wab_wrclk_nxt[FIFO_PTR]) && (wr_ptr_wab_nxt[FIFO_PTR-1:0] == rd_ptr_wab_wrclk_nxt[FIFO_PTR-1:0]);
 
@@ -330,5 +342,9 @@ module asynch_fifo #(
     end
 
   end
+
+  // end comparison
+  // ////////////////////////////////////////////////////////////////////////////////////////
+
 
 endmodule
