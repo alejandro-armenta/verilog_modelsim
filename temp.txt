@@ -1,0 +1,5 @@
+  // los dos se recargan cuando uno quiere
+  
+  // es un buffer que guarda el stado de wab mientras ese cambia y se resetea a ese estado con rollback_rdptr
+  
+  // se copia el estado mas no se recarga hacia wab

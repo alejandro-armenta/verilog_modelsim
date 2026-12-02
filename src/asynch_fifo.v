@@ -125,4 +125,83 @@ module asynch_fifo #(
 
   wire [FIFO_PTR-1:0] rd_ptr;  // wire para puntero original
 
+
+  always @(*) begin
+
+  end
+
+
+  // write logic
+  // /////////////////////////////////////////////
+
+  // no puedes copiar el ligero
+
+  assign wr_ptr_snapshot_value_nxt = snapshot_wrptr ? wr_ptr_wab : wr_ptr_snapshot_value;
+
+  reg [FIFO_PTR:0] wr_ptr_wab_rdclk;  //this is read pointer on write clock domain 
+
+  wire [FIFO_PTR:0] wr_ptr_wab_rdclk_nxt;  //this is wire output from gray to binary transition on write clock domain for read pointer.
+
+  // read logic
+  // /////////////////////////////////////////////
+
+  // no puedes copiar el ligero
+
+  assign rd_ptr_snapshot_value_nxt = snapshot_rdptr ? rd_ptr_wab : rd_ptr_snapshot_value;
+
+  reg [FIFO_PTR:0] rd_ptr_wab_wrclk;  //this is read pointer on write clock domain 
+
+  wire [FIFO_PTR:0] rd_ptr_wab_wrclk_nxt;  //this is wire output from gray to binary transition on write clock domain for read pointer.
+
+  // /////////////////////////////////////////////
+
+  //                        estas son las reales estas son las transformadas
+
+  assign fifo_full_nxt  = (wr_ptr_wab_nxt[FIFO_PTR] != rd_ptr_wab_wrclk_nxt[FIFO_PTR]) && (wr_ptr_wab_nxt[FIFO_PTR-1:0] == rd_ptr_wab_wrclk_nxt[FIFO_PTR-1:0]);
+
+  assign room_avail_nxt = (wr_ptr_wab[FIFO_PTR] == rd_ptr_wab_wrclk[FIFO_PTR]) ? (FIFO_DEPTH - (wr_ptr_wab[FIFO_PTR-1:0] - rd_ptr_wab_wrclk[FIFO_PTR-1:0])) : (rd_ptr_wab_wrclk[FIFO_PTR-1:0] - wr_ptr_wab[FIFO_PTR-1:0]);
+
+  assign fifo_empty_nxt = (rd_ptr_wab_nxt[FIFO_PTR:0] == wr_ptr_wab_rdclk_nxt[FIFO_PTR:0]);
+
+  assign data_avail_nxt = (rd_ptr_wab[FIFO_PTR] == wr_ptr_wab_rdclk[FIFO_PTR]) ? (wr_ptr_wab_rdclk[FIFO_PTR-1:0] - rd_ptr_wab[FIFO_PTR-1:0]) : (FIFO_DEPTH -(rd_ptr_wab[FIFO_PTR-1:0] - wr_ptr_wab_rdclk[FIFO_PTR-1:0]));
+
+  // son reseteados independientes
+
+  always @(posedge wrclk or negedge rstb_wrclk) begin
+
+    if (!rstb_wrclk) begin
+
+      fifo_full  <= 1'b0;
+
+      room_avail <= FIFO_DEPTH;
+
+    end else begin
+
+      fifo_full  <= fifo_full_nxt;
+
+      room_avail <= room_avail_nxt;
+
+    end
+
+  end
+
+
+  always @(posedge rdclk or negedge rstb_rdclk) begin
+
+    if (!rstb_rdclk) begin
+
+      fifo_empty <= 1'b1;
+
+      data_avail <= 'd0;
+
+    end else begin
+
+      fifo_empty <= fifo_empty_nxt;
+
+      data_avail <= data_avail_nxt;
+
+    end
+
+  end
+
 endmodule
