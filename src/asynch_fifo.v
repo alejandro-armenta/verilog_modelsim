@@ -138,9 +138,72 @@ module asynch_fifo #(
 
   assign wr_ptr_snapshot_value_nxt = snapshot_wrptr ? wr_ptr_wab : wr_ptr_snapshot_value;
 
+  // TODO: finish this 
+  binary_to_gray #(
+      .PTR(FIFO_PTR)
+  ) binary_to_gray_wr (
+      .binary_value(),
+      .gray_value  ()
+  );
+
+  reg  [FIFO_PTR:0] wr_ptr_wab_gray;
+
+  wire [FIFO_PTR:0] wr_ptr_wab_gray_nxt;
+
+  always @(posedge wrclk or negedge rstb_wrclk) begin : flop_wrclk
+
+    if (!rstb_wrclk) begin
+
+      wr_ptr_wab_gray <= 'd0;
+
+    end else begin
+
+      wr_ptr_wab_gray <= wr_ptr_wab_gray_nxt;
+
+    end
+
+  end : flop_wrclk
+
+  reg [FIFO_PTR:0] wr_ptr_wab_gray_sync1;
+
+  reg [FIFO_PTR:0] wr_ptr_wab_gray_sync2;
+
+  always @(posedge rdclk or negedge rstb_rdclk) begin : wr_ptr_two_stage_synchronizer_rdclk
+
+    if (!rstb_rdclk) begin
+
+      wr_ptr_wab_gray_sync1 <= 'd0;
+      wr_ptr_wab_gray_sync2 <= 'd0;
+
+    end else begin
+
+      wr_ptr_wab_gray_sync1 <= wr_ptr_wab_gray;
+      wr_ptr_wab_gray_sync2 <= wr_ptr_wab_gray_sync1;
+
+    end
+
+  end : wr_ptr_two_stage_synchronizer_rdclk
+
   reg [FIFO_PTR:0] wr_ptr_wab_rdclk;  //this is read pointer on write clock domain 
 
   wire [FIFO_PTR:0] wr_ptr_wab_rdclk_nxt;  //this is wire output from gray to binary transition on write clock domain for read pointer.
+
+  gray_to_binary #(
+      .PTR(FIFO_PTR)
+  ) gray_to_binary_wr (
+      .gray_value  (wr_ptr_wab_gray_sync2),
+      .binary_value(wr_ptr_wab_rdclk_nxt)
+  );
+
+  always @(posedge rdclk or negedge rstb_rdclk) begin : write_pointer_rdclk
+
+    if (!rstb_rdclk) begin
+      wr_ptr_wab_rdclk <= 'd0;
+    end else begin
+      wr_ptr_wab_rdclk <= wr_ptr_wab_rdclk_nxt;
+    end
+
+  end : write_pointer_rdclk
 
   // read logic
   // /////////////////////////////////////////////
@@ -149,9 +212,73 @@ module asynch_fifo #(
 
   assign rd_ptr_snapshot_value_nxt = snapshot_rdptr ? rd_ptr_wab : rd_ptr_snapshot_value;
 
+  // TODO: finish this 
+  binary_to_gray #(
+      .PTR(FIFO_PTR)
+  ) binary_to_gray_rd (
+      .binary_value(),
+      .gray_value  ()
+  );
+
+  reg  [FIFO_PTR:0] rd_ptr_wab_gray;
+
+  wire [FIFO_PTR:0] rd_ptr_wab_gray_nxt;
+
+  always @(posedge rdclk or negedge rstb_rdclk) begin : flop_rdclk
+
+    if (!rstb_rdclk) begin
+
+      rd_ptr_wab_gray <= 'd0;
+
+    end else begin
+
+      rd_ptr_wab_gray <= rd_ptr_wab_gray_nxt;
+
+    end
+
+  end : flop_rdclk
+
+  reg [FIFO_PTR:0] rd_ptr_wab_gray_sync1;
+
+  reg [FIFO_PTR:0] rd_ptr_wab_gray_sync2;
+
+  always @(posedge wrclk or negedge rstb_wrclk) begin : rd_ptr_two_stage_synchronizer_wrclk
+
+    if (!rstb_wrclk) begin
+
+      rd_ptr_wab_gray_sync1 <= 'd0;
+      rd_ptr_wab_gray_sync2 <= 'd0;
+
+    end else begin
+
+      rd_ptr_wab_gray_sync1 <= rd_ptr_wab_gray;
+      rd_ptr_wab_gray_sync2 <= rd_ptr_wab_gray_sync1;
+
+    end
+
+  end : rd_ptr_two_stage_synchronizer_wrclk
+
   reg [FIFO_PTR:0] rd_ptr_wab_wrclk;  //this is read pointer on write clock domain 
 
   wire [FIFO_PTR:0] rd_ptr_wab_wrclk_nxt;  //this is wire output from gray to binary transition on write clock domain for read pointer.
+
+  gray_to_binary #(
+      .PTR(FIFO_PTR)
+  ) gray_to_binary_rd (
+      .gray_value  (rd_ptr_wab_gray_sync2),
+      .binary_value(rd_ptr_wab_wrclk_nxt)
+  );
+
+
+  always @(posedge wrclk or negedge rstb_wrclk) begin : read_pointer_wrclk
+
+    if (!rstb_wrclk) begin
+      rd_ptr_wab_wrclk <= 'd0;
+    end else begin
+      rd_ptr_wab_wrclk <= rd_ptr_wab_wrclk_nxt;
+    end
+
+  end : read_pointer_wrclk
 
   // /////////////////////////////////////////////
 
