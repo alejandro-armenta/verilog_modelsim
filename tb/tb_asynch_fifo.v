@@ -1,4 +1,4 @@
-module tb_asynch_fifo;
+module automatic tb_asynch_fifo;
 
   localparam FIFO_PTR = 4;
   localparam FIFO_WIDTH = 32;
@@ -97,7 +97,61 @@ module tb_asynch_fifo;
     forever #HALF_RDCLK_PERIOD rdclk = ~rdclk;
   end
 
+  task reset_dut;
+    begin
+
+      rstb_wrclk = 0;
+      rstb_rdclk = 0;
+
+      write_en = 0;
+      write_data = 'd0;
+      snapshot_wrptr = 0;
+      rollback_wrptr = 0;
+      reset_wrptr = 0;
+      read_en = 0;
+      snapshot_rdptr = 0;
+      rollback_rdptr = 0;
+      reset_rdptr = 0;
+
+      repeat (5) @(posedge wrclk);
+      repeat (5) @(posedge rdclk);
+
+      rstb_wrclk = 1;
+      rstb_rdclk = 1;
+
+      repeat (3) @(posedge wrclk);
+      repeat (3) @(posedge rdclk);
+
+
+    end
+  endtask
+
   initial begin
+
+    $dumpfile("../simulation.vcd");
+    $dumpvars(0, tb_asynch_fifo);
+
+    reset_dut();
+
+    if (fifo_empty !== 1 || fifo_full !== 0 || room_avail !== FIFO_DEPTH || data_avail !== 0)
+      $error(
+          "TEST 1 FAILED unexpected reset flags fifo_empty = %b fifo_full = %b room_avail = %d data_avail = %d",
+          fifo_empty,
+          fifo_full,
+          room_avail,
+          data_avail
+      );
+    else
+      $display(
+          "TEST 1 SUCCESS expected reset flags fifo_empty = %b fifo_full = %b room_avail = %d data_avail = %d",
+          fifo_empty,
+          fifo_full,
+          room_avail,
+          data_avail
+      );
+
+
+
     $finish;
   end
 

@@ -1,0 +1,85 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Thu Dec  3 03:07:54 2026
+[*]
+[dumpfile] "/home/alejandro-armenta/Documents/verilog_modelsim/simulation.vcd"
+[dumpfile_mtime] "Thu Dec  3 03:03:07 2026"
+[dumpfile_size] 14577
+[savefile] "/home/alejandro-armenta/Documents/verilog_modelsim/asynch_fifo.gtkw"
+[timestart] 0
+[size] 1920 1080
+[pos] -27 -24
+*-14.546371 48600 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_asynch_fifo.
+[sst_width] 37
+[signals_width] 319
+[sst_expanded] 0
+[sst_vpaned_height] 325
+@c00200
+-constants
+@420
+tb_asynch_fifo.dut.FIFO_DEPTH
+tb_asynch_fifo.dut.FIFO_PTR
+tb_asynch_fifo.dut.FIFO_TWICEDEPTH_MINUS1
+tb_asynch_fifo.dut.FIFO_WIDTH
+@1401200
+-constants
+@28
+tb_asynch_fifo.dut.rdclk
+tb_asynch_fifo.dut.wrclk
+tb_asynch_fifo.dut.rstb_rdclk
+tb_asynch_fifo.dut.rstb_wrclk
+@800201
+-other
+@23
+tb_asynch_fifo.dut.data_avail[4:0]
+#{tb_asynch_fifo.dut.data_avail_nxt[4:0]} tb_asynch_fifo.dut.data_avail_nxt[4] tb_asynch_fifo.dut.data_avail_nxt[3] tb_asynch_fifo.dut.data_avail_nxt[2] tb_asynch_fifo.dut.data_avail_nxt[1] tb_asynch_fifo.dut.data_avail_nxt[0]
+@29
+tb_asynch_fifo.dut.fifo_empty
+tb_asynch_fifo.dut.fifo_empty_nxt
+tb_asynch_fifo.dut.fifo_full
+tb_asynch_fifo.dut.fifo_full_nxt
+@23
+#{tb_asynch_fifo.dut.rd_ptr[3:0]} tb_asynch_fifo.dut.rd_ptr[3] tb_asynch_fifo.dut.rd_ptr[2] tb_asynch_fifo.dut.rd_ptr[1] tb_asynch_fifo.dut.rd_ptr[0]
+tb_asynch_fifo.dut.rd_ptr_snapshot_value[4:0]
+#{tb_asynch_fifo.dut.rd_ptr_snapshot_value_nxt[4:0]} tb_asynch_fifo.dut.rd_ptr_snapshot_value_nxt[4] tb_asynch_fifo.dut.rd_ptr_snapshot_value_nxt[3] tb_asynch_fifo.dut.rd_ptr_snapshot_value_nxt[2] tb_asynch_fifo.dut.rd_ptr_snapshot_value_nxt[1] tb_asynch_fifo.dut.rd_ptr_snapshot_value_nxt[0]
+tb_asynch_fifo.dut.rd_ptr_wab[4:0]
+tb_asynch_fifo.dut.rd_ptr_wab_gray[4:0]
+#{tb_asynch_fifo.dut.rd_ptr_wab_gray_nxt[4:0]} tb_asynch_fifo.dut.rd_ptr_wab_gray_nxt[4] tb_asynch_fifo.dut.rd_ptr_wab_gray_nxt[3] tb_asynch_fifo.dut.rd_ptr_wab_gray_nxt[2] tb_asynch_fifo.dut.rd_ptr_wab_gray_nxt[1] tb_asynch_fifo.dut.rd_ptr_wab_gray_nxt[0]
+tb_asynch_fifo.dut.rd_ptr_wab_gray_sync1[4:0]
+tb_asynch_fifo.dut.rd_ptr_wab_gray_sync2[4:0]
+tb_asynch_fifo.dut.rd_ptr_wab_nxt[4:0]
+#{tb_asynch_fifo.dut.rd_ptr_wab_wrclk_sync[4:0]} tb_asynch_fifo.dut.rd_ptr_wab_wrclk_sync[4] tb_asynch_fifo.dut.rd_ptr_wab_wrclk_sync[3] tb_asynch_fifo.dut.rd_ptr_wab_wrclk_sync[2] tb_asynch_fifo.dut.rd_ptr_wab_wrclk_sync[1] tb_asynch_fifo.dut.rd_ptr_wab_wrclk_sync[0]
+#{tb_asynch_fifo.dut.read_data[31:0]} tb_asynch_fifo.dut.read_data[31] tb_asynch_fifo.dut.read_data[30] tb_asynch_fifo.dut.read_data[29] tb_asynch_fifo.dut.read_data[28] tb_asynch_fifo.dut.read_data[27] tb_asynch_fifo.dut.read_data[26] tb_asynch_fifo.dut.read_data[25] tb_asynch_fifo.dut.read_data[24] tb_asynch_fifo.dut.read_data[23] tb_asynch_fifo.dut.read_data[22] tb_asynch_fifo.dut.read_data[21] tb_asynch_fifo.dut.read_data[20] tb_asynch_fifo.dut.read_data[19] tb_asynch_fifo.dut.read_data[18] tb_asynch_fifo.dut.read_data[17] tb_asynch_fifo.dut.read_data[16] tb_asynch_fifo.dut.read_data[15] tb_asynch_fifo.dut.read_data[14] tb_asynch_fifo.dut.read_data[13] tb_asynch_fifo.dut.read_data[12] tb_asynch_fifo.dut.read_data[11] tb_asynch_fifo.dut.read_data[10] tb_asynch_fifo.dut.read_data[9] tb_asynch_fifo.dut.read_data[8] tb_asynch_fifo.dut.read_data[7] tb_asynch_fifo.dut.read_data[6] tb_asynch_fifo.dut.read_data[5] tb_asynch_fifo.dut.read_data[4] tb_asynch_fifo.dut.read_data[3] tb_asynch_fifo.dut.read_data[2] tb_asynch_fifo.dut.read_data[1] tb_asynch_fifo.dut.read_data[0]
+@29
+tb_asynch_fifo.dut.read_en
+tb_asynch_fifo.dut.reset_rdptr
+tb_asynch_fifo.dut.reset_wrptr
+tb_asynch_fifo.dut.rollback_rdptr
+tb_asynch_fifo.dut.rollback_wrptr
+@23
+tb_asynch_fifo.dut.room_avail[4:0]
+#{tb_asynch_fifo.dut.room_avail_nxt[4:0]} tb_asynch_fifo.dut.room_avail_nxt[4] tb_asynch_fifo.dut.room_avail_nxt[3] tb_asynch_fifo.dut.room_avail_nxt[2] tb_asynch_fifo.dut.room_avail_nxt[1] tb_asynch_fifo.dut.room_avail_nxt[0]
+@29
+tb_asynch_fifo.dut.safe_read_en
+tb_asynch_fifo.dut.safe_write_en
+tb_asynch_fifo.dut.snapshot_rdptr
+tb_asynch_fifo.dut.snapshot_wrptr
+@23
+#{tb_asynch_fifo.dut.wr_ptr[3:0]} tb_asynch_fifo.dut.wr_ptr[3] tb_asynch_fifo.dut.wr_ptr[2] tb_asynch_fifo.dut.wr_ptr[1] tb_asynch_fifo.dut.wr_ptr[0]
+tb_asynch_fifo.dut.wr_ptr_snapshot_value[4:0]
+#{tb_asynch_fifo.dut.wr_ptr_snapshot_value_nxt[4:0]} tb_asynch_fifo.dut.wr_ptr_snapshot_value_nxt[4] tb_asynch_fifo.dut.wr_ptr_snapshot_value_nxt[3] tb_asynch_fifo.dut.wr_ptr_snapshot_value_nxt[2] tb_asynch_fifo.dut.wr_ptr_snapshot_value_nxt[1] tb_asynch_fifo.dut.wr_ptr_snapshot_value_nxt[0]
+tb_asynch_fifo.dut.wr_ptr_wab[4:0]
+tb_asynch_fifo.dut.wr_ptr_wab_gray[4:0]
+#{tb_asynch_fifo.dut.wr_ptr_wab_gray_nxt[4:0]} tb_asynch_fifo.dut.wr_ptr_wab_gray_nxt[4] tb_asynch_fifo.dut.wr_ptr_wab_gray_nxt[3] tb_asynch_fifo.dut.wr_ptr_wab_gray_nxt[2] tb_asynch_fifo.dut.wr_ptr_wab_gray_nxt[1] tb_asynch_fifo.dut.wr_ptr_wab_gray_nxt[0]
+tb_asynch_fifo.dut.wr_ptr_wab_gray_sync1[4:0]
+tb_asynch_fifo.dut.wr_ptr_wab_gray_sync2[4:0]
+tb_asynch_fifo.dut.wr_ptr_wab_nxt[4:0]
+#{tb_asynch_fifo.dut.wr_ptr_wab_rdclk_sync[4:0]} tb_asynch_fifo.dut.wr_ptr_wab_rdclk_sync[4] tb_asynch_fifo.dut.wr_ptr_wab_rdclk_sync[3] tb_asynch_fifo.dut.wr_ptr_wab_rdclk_sync[2] tb_asynch_fifo.dut.wr_ptr_wab_rdclk_sync[1] tb_asynch_fifo.dut.wr_ptr_wab_rdclk_sync[0]
+#{tb_asynch_fifo.dut.write_data[31:0]} tb_asynch_fifo.dut.write_data[31] tb_asynch_fifo.dut.write_data[30] tb_asynch_fifo.dut.write_data[29] tb_asynch_fifo.dut.write_data[28] tb_asynch_fifo.dut.write_data[27] tb_asynch_fifo.dut.write_data[26] tb_asynch_fifo.dut.write_data[25] tb_asynch_fifo.dut.write_data[24] tb_asynch_fifo.dut.write_data[23] tb_asynch_fifo.dut.write_data[22] tb_asynch_fifo.dut.write_data[21] tb_asynch_fifo.dut.write_data[20] tb_asynch_fifo.dut.write_data[19] tb_asynch_fifo.dut.write_data[18] tb_asynch_fifo.dut.write_data[17] tb_asynch_fifo.dut.write_data[16] tb_asynch_fifo.dut.write_data[15] tb_asynch_fifo.dut.write_data[14] tb_asynch_fifo.dut.write_data[13] tb_asynch_fifo.dut.write_data[12] tb_asynch_fifo.dut.write_data[11] tb_asynch_fifo.dut.write_data[10] tb_asynch_fifo.dut.write_data[9] tb_asynch_fifo.dut.write_data[8] tb_asynch_fifo.dut.write_data[7] tb_asynch_fifo.dut.write_data[6] tb_asynch_fifo.dut.write_data[5] tb_asynch_fifo.dut.write_data[4] tb_asynch_fifo.dut.write_data[3] tb_asynch_fifo.dut.write_data[2] tb_asynch_fifo.dut.write_data[1] tb_asynch_fifo.dut.write_data[0]
+@29
+tb_asynch_fifo.dut.write_en
+@1000201
+-other
+[pattern_trace] 1
+[pattern_trace] 0
