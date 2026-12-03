@@ -102,21 +102,14 @@ module asynch_fifo #(
   );
 
   always @(posedge wrclk or negedge rstb_wrclk) begin : flopbeforetransitiontoreaddomain
-
     if (!rstb_wrclk) begin
-
       wr_ptr_wab_gray <= 'd0;
-
     end else begin
-
       wr_ptr_wab_gray <= wr_ptr_wab_gray_nxt;
-
     end
-
   end : flopbeforetransitiontoreaddomain
 
   reg [FIFO_PTR:0] wr_ptr_wab_gray_sync1;
-
   reg [FIFO_PTR:0] wr_ptr_wab_gray_sync2;
 
   always @(posedge rdclk or negedge rstb_rdclk) begin : wr_ptr_two_stage_synchronizer_rdclk
@@ -135,26 +128,14 @@ module asynch_fifo #(
 
   end : wr_ptr_two_stage_synchronizer_rdclk
 
-  reg [FIFO_PTR:0] wr_ptr_wab_rdclk;  //this is read pointer on write clock domain 
-
-  wire [FIFO_PTR:0] wr_ptr_wab_rdclk_nxt;  //this is wire output from gray to binary transition on write clock domain for read pointer.
+  wire [FIFO_PTR:0] wr_ptr_wab_rdclk_sync;  //this is read pointer on write clock domain 
 
   gray_to_binary #(
       .PTR(FIFO_PTR)
   ) gray_to_binary_wr (
       .gray_value  (wr_ptr_wab_gray_sync2),
-      .binary_value(wr_ptr_wab_rdclk_nxt)
+      .binary_value(wr_ptr_wab_rdclk_sync)
   );
-
-  always @(posedge rdclk or negedge rstb_rdclk) begin : write_pointer_rdclk
-
-    if (!rstb_rdclk) begin
-      wr_ptr_wab_rdclk <= 'd0;
-    end else begin
-      wr_ptr_wab_rdclk <= wr_ptr_wab_rdclk_nxt;
-    end
-
-  end : write_pointer_rdclk
 
   // end write logic
   // ////////////////////////////////////////////////////////////////////////////////////////
@@ -181,10 +162,9 @@ module asynch_fifo #(
 
     else if (rollback_rdptr) rd_ptr_wab_nxt = rd_ptr_snapshot_value;
 
-    // este es un rollback
-    else if (read_en && (rd_ptr_wab == FIFO_TWICEDEPTH_MINUS1)) rd_ptr_wab_nxt = 'd0;
+    else if (safe_read_en && (rd_ptr_wab == FIFO_TWICEDEPTH_MINUS1)) rd_ptr_wab_nxt = 'd0;
 
-    else if (read_en) rd_ptr_wab_nxt = rd_ptr_wab + 1;
+    else if (safe_read_en) rd_ptr_wab_nxt = rd_ptr_wab + 1;
 
   end
 
@@ -205,7 +185,6 @@ module asynch_fifo #(
   end
 
   reg  [FIFO_PTR:0] rd_ptr_wab_gray;
-
   wire [FIFO_PTR:0] rd_ptr_wab_gray_nxt;
 
   binary_to_gray #(
@@ -230,7 +209,6 @@ module asynch_fifo #(
   end : flop_rdclk
 
   reg [FIFO_PTR:0] rd_ptr_wab_gray_sync1;
-
   reg [FIFO_PTR:0] rd_ptr_wab_gray_sync2;
 
   always @(posedge wrclk or negedge rstb_wrclk) begin : rd_ptr_two_stage_synchronizer_wrclk
@@ -249,27 +227,14 @@ module asynch_fifo #(
 
   end : rd_ptr_two_stage_synchronizer_wrclk
 
-  reg [FIFO_PTR:0] rd_ptr_wab_wrclk;  //this is read pointer on write clock domain 
-
-  wire [FIFO_PTR:0] rd_ptr_wab_wrclk_nxt;  //this is wire output from gray to binary transition on write clock domain for read pointer.
+  wire [FIFO_PTR:0] rd_ptr_wab_wrclk_sync;  //this is read pointer on write clock domain 
 
   gray_to_binary #(
       .PTR(FIFO_PTR)
   ) gray_to_binary_rd (
       .gray_value  (rd_ptr_wab_gray_sync2),
-      .binary_value(rd_ptr_wab_wrclk_nxt)
+      .binary_value(rd_ptr_wab_wrclk_sync)
   );
-
-
-  always @(posedge wrclk or negedge rstb_wrclk) begin : read_pointer_wrclk
-
-    if (!rstb_wrclk) begin
-      rd_ptr_wab_wrclk <= 'd0;
-    end else begin
-      rd_ptr_wab_wrclk <= rd_ptr_wab_wrclk_nxt;
-    end
-
-  end : read_pointer_wrclk
 
   // end read logic
   // ////////////////////////////////////////////////////////////////////////////////////////
@@ -282,8 +247,8 @@ module asynch_fifo #(
       .FIFO_WIDTH(FIFO_WIDTH)
   ) sram_0 (
       .wrclk (wrclk),
-      .wren  (write_en),
-      .rden  (read_en),
+      .wren  (safe_write_en),
+      .rden  (safe_read_en),
       .rdclk (rdclk),
       .wrptr (wr_ptr),
       .rdptr (rd_ptr),
@@ -295,14 +260,21 @@ module asynch_fifo #(
   // begin comparison
   // ////////////////////////////////////////////////////////////////////////////////////////
 
+  wire fifo_full_nxt;
 
-  assign fifo_full_nxt  = (wr_ptr_wab_nxt[FIFO_PTR] != rd_ptr_wab_wrclk_nxt[FIFO_PTR]) && (wr_ptr_wab_nxt[FIFO_PTR-1:0] == rd_ptr_wab_wrclk_nxt[FIFO_PTR-1:0]);
+  wire fifo_empty_nxt;
 
-  assign room_avail_nxt = (wr_ptr_wab[FIFO_PTR] == rd_ptr_wab_wrclk[FIFO_PTR]) ? (FIFO_DEPTH - (wr_ptr_wab[FIFO_PTR-1:0] - rd_ptr_wab_wrclk[FIFO_PTR-1:0])) : (rd_ptr_wab_wrclk[FIFO_PTR-1:0] - wr_ptr_wab[FIFO_PTR-1:0]);
+  wire [FIFO_PTR:0] room_avail_nxt;
 
-  assign fifo_empty_nxt = (rd_ptr_wab_nxt[FIFO_PTR:0] == wr_ptr_wab_rdclk_nxt[FIFO_PTR:0]);
+  wire [FIFO_PTR:0] data_avail_nxt;
 
-  assign data_avail_nxt = (rd_ptr_wab[FIFO_PTR] == wr_ptr_wab_rdclk[FIFO_PTR]) ? (wr_ptr_wab_rdclk[FIFO_PTR-1:0] - rd_ptr_wab[FIFO_PTR-1:0]) : (FIFO_DEPTH -(rd_ptr_wab[FIFO_PTR-1:0] - wr_ptr_wab_rdclk[FIFO_PTR-1:0]));
+  assign fifo_full_nxt  = (wr_ptr_wab_nxt[FIFO_PTR] != rd_ptr_wab_wrclk_sync[FIFO_PTR]) && (wr_ptr_wab_nxt[FIFO_PTR-1:0] == rd_ptr_wab_wrclk_sync[FIFO_PTR-1:0]);
+
+  assign room_avail_nxt = (wr_ptr_wab_nxt[FIFO_PTR] == rd_ptr_wab_wrclk_sync[FIFO_PTR]) ? (FIFO_DEPTH - (wr_ptr_wab_nxt[FIFO_PTR-1:0] - rd_ptr_wab_wrclk_sync[FIFO_PTR-1:0])) : (rd_ptr_wab_wrclk_sync[FIFO_PTR-1:0] - wr_ptr_wab_nxt[FIFO_PTR-1:0]);
+
+  assign fifo_empty_nxt = (rd_ptr_wab_nxt == wr_ptr_wab_rdclk_sync);
+
+  assign data_avail_nxt = (rd_ptr_wab_nxt[FIFO_PTR] == wr_ptr_wab_rdclk_sync[FIFO_PTR]) ? (wr_ptr_wab_rdclk_sync[FIFO_PTR-1:0] - rd_ptr_wab_nxt[FIFO_PTR-1:0]) : (FIFO_DEPTH -(rd_ptr_wab_nxt[FIFO_PTR-1:0] - wr_ptr_wab_rdclk_sync[FIFO_PTR-1:0]));
 
   // son reseteados independientes
 
